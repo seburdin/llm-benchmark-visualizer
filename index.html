@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Benchmark Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    LLM Benchmark Visualizer
+                </h1>
+                <nav class="nav">
+                    <a href="#overview" class="nav-link">Overview</a>
+                    <a href="#benchmarks" class="nav-link">Benchmarks</a>
+                    <a href="#comparison" class="nav-link">Compare</a>
+                    <a href="#guide" class="nav-link">Guide</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Understanding LLM Performance</h2>
+                <p class="hero-subtitle">
+                    Explore and compare Large Language Model performance across various benchmarks. 
+                    Get insights into what each benchmark measures and find the right evaluation metrics for your needs.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('benchmarks')">
+                        <i class="fas fa-search"></i>
+                        Explore Benchmarks
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('guide')">
+                        <i class="fas fa-compass"></i>
+                        Find My Benchmark
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Stats -->
+    <section id="overview" class="overview">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="model-count">15+</h3>
+                        <p class="stat-label">LLM Models</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="benchmark-count">12</h3>
+                        <p class="stat-label">Benchmarks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" id="metric-count">50+</h3>
+                        <p class="stat-label">Performance Metrics</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">Live</h3>
+                        <p class="stat-label">Updated Data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benchmark Guide -->
+    <section id="guide" class="guide">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Find Your Perfect Benchmark</h2>
+                <p class="section-subtitle">Answer a few questions to get personalized benchmark recommendations</p>
+            </div>
+            
+            <div class="guide-wizard">
+                <div class="wizard-step active" id="step-1">
+                    <h3>What's your primary use case?</h3>
+                    <div class="option-grid">
+                        <div class="option-card" data-category="reasoning">
+                            <i class="fas fa-brain"></i>
+                            <h4>Logical Reasoning</h4>
+                            <p>Mathematical problems, logical puzzles, analytical thinking</p>
+                        </div>
+                        <div class="option-card" data-category="language">
+                            <i class="fas fa-language"></i>
+                            <h4>Language Understanding</h4>
+                            <p>Reading comprehension, text analysis, semantic understanding</p>
+                        </div>
+                        <div class="option-card" data-category="knowledge">
+                            <i class="fas fa-book"></i>
+                            <h4>Knowledge Retrieval</h4>
+                            <p>Factual questions, world knowledge, domain expertise</p>
+                        </div>
+                        <div class="option-card" data-category="creative">
+                            <i class="fas fa-palette"></i>
+                            <h4>Creative Tasks</h4>
+                            <p>Content generation, creative writing, storytelling</p>
+                        </div>
+                        <div class="option-card" data-category="coding">
+                            <i class="fas fa-code"></i>
+                            <h4>Code Generation</h4>
+                            <p>Programming, debugging, technical documentation</p>
+                        </div>
+                        <div class="option-card" data-category="multimodal">
+                            <i class="fas fa-eye"></i>
+                            <h4>Multimodal Tasks</h4>
+                            <p>Image understanding, vision-language tasks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations" id="recommendations" style="display: none;">
+                    <h3>Recommended Benchmarks</h3>
+                    <div id="recommended-benchmarks"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benchmarks Section -->
+    <section id="benchmarks" class="benchmarks">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Available Benchmarks</h2>
+                <p class="section-subtitle">Comprehensive overview of LLM evaluation benchmarks</p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="category-filter">Category:</label>
+                    <select id="category-filter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="reasoning">Reasoning</option>
+                        <option value="language">Language</option>
+                        <option value="knowledge">Knowledge</option>
+                        <option value="coding">Coding</option>
+                        <option value="multimodal">Multimodal</option>
+                        <option value="safety">Safety</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="difficulty-filter">Difficulty:</label>
+                    <select id="difficulty-filter" class="filter-select">
+                        <option value="">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <input type="text" id="search-input" placeholder="Search benchmarks..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+
+            <!-- Benchmark Grid -->
+            <div class="benchmark-grid" id="benchmark-grid">
+                <!-- Benchmarks will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="comparison">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Model Performance Comparison</h2>
+                <p class="section-subtitle">Compare LLM performance across different benchmarks</p>
+            </div>
+
+            <div class="comparison-controls">
+                <div class="model-selector">
+                    <h4>Select Models to Compare:</h4>
+                    <div class="model-checkboxes" id="model-checkboxes">
+                        <!-- Model checkboxes will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="benchmark-selector">
+                    <h4>Select Benchmark:</h4>
+                    <select id="comparison-benchmark" class="filter-select">
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="comparison-chart"></canvas>
+            </div>
+
+            <div class="detailed-results" id="detailed-results">
+                <!-- Detailed comparison table will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>LLM Benchmark Visualizer</h4>
+                    <p>Making LLM evaluation accessible and understandable.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#benchmarks">Benchmarks</a></li>
+                        <li><a href="#comparison">Compare Models</a></li>
+                        <li><a href="#guide">Find Benchmarks</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Data Sources</a></li>
+                        <li><a href="#">Methodology</a></li>
+                        <li><a href="#">Contributing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LLM Benchmark Visualizer. Made with ❤️ for the AI community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
